@@ -16,6 +16,11 @@ from inbox import get_allreviews_today
 
 load_dotenv()
 app = Flask(__name__)
+app.config.update(
+    SESSION_COOKIE_SECURE=True,
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+)
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=3)
 app.secret_key = os.environ["SECRET_KEY"]
 limiter = Limiter(get_remote_address, app=app)
