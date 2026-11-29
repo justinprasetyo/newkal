@@ -172,12 +172,29 @@ def get_streak(user_id): #700-800ms
         ))
         rows = cur.fetchall()
         if rows is None:
+            active_days = {}
+        else:
+            active_days = {row[0] for row in rows}
+
+        cur.execute("""
+            SELECT jsonb_array_elements(review_log) ->> 'completed_on' AS completed_on 
+            FROM topics
+            WHERE user_id = %s
+        """, (
+            user_id,
+        ))
+        completed_reviews_rows = cur.fetchall()
+        if completed_reviews_rows is None:
+            completed_active_days = {}
+        else:
+            completed_active_days = {date.fromisoformat(row[0]) for row in completed_reviews_rows}
+
+        if rows is None and completed_reviews_rows is None:
             return None
-        active_days = {row[0] for row in rows}
 
         streak = 0
         day = user_today()
-        while day in active_days: #includes created topics from long and short term + review completion
+        while day in active_days or day in completed_active_days: #includes created topics from long and short term + review completion
             streak += 1
             day -= timedelta(days=1)
         return streak
