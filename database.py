@@ -102,8 +102,7 @@ def get_topicById(user_id, id):
         topic = cur.fetchone()
         if topic is None: 
             raise NotFound("Topic is not found.")
-        formatDates(dict(topic))
-        return dict(topic) if topic else None
+        return dict(topic)
 
 def get_alltopics(user_id):
     with get_db() as conn, conn.cursor(cursor_factory=RealDictCursor) as cur:

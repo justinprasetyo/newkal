@@ -5,7 +5,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
 from zoneinfo import ZoneInfo, available_timezones
 from datetime import datetime
-from errors import NotFound
+from errors import NotFound, Invalid
 
 VALID_TIMEZONES = frozenset(available_timezones())
 
@@ -23,6 +23,11 @@ def user_today():
 
 def register(data):
     username, password = data['username'], data['password']
+    if type(password) is not str or len(password) < 8 or len(password) > 64:
+        raise Invalid("Password must be at least 8 characters.")
+
+    if type(username) is not str or len(username) < 3 or len(username) > 30:
+        raise Invalid("Username must be 3 to 30 characters.")
 
     hashed = generate_password_hash(password)   # scrypt by default, salted automatically
 
@@ -58,9 +63,9 @@ def logout():
 def get_username(user_id):
     with get_db() as conn, conn.cursor() as cur:
         cur.execute("SELECT username FROM users WHERE id = %s", (user_id,))
-        username = cur.fetchone()[0]
+        username = cur.fetchone()
 
         if username is None:
             raise NotFound("username not found")
-        return username
+        return username[0]
 

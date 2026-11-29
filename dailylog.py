@@ -54,7 +54,6 @@ def get_daily_logById(user_id, id):
         topic = cur.fetchone()
         if topic is None:
             raise NotFound("Daily log is not found.")
-        formatDates(dict(topic))
         return dict(topic)
 
 def delete_logById(user_id, id):

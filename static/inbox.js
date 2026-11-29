@@ -47,7 +47,7 @@ export async function loadInbox() {
         const rating_col = document.createElement("th");
         const ratingNum = rev?.review_log[rev?.review_log.length - 1]?.rating
         rating_col.textContent = ':/';              //default no completion state.
-        if (RATINGS_LIST?.[ratingNum]) {
+        if (RATINGS_LIST?.[ratingNum] && rev?.next_review > todayStr) {
             rating_col.textContent = RATINGS_LIST[ratingNum];
             newRow.classList.add('done');
         } 

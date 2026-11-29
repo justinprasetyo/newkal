@@ -50,7 +50,6 @@ def register_user():
 @app.route('/api/login', methods=['POST'])
 @limiter.limit("5 per 5 minutes")
 def login_user():
-    if 'user_id' in session: raise Conflict("You are already logged in.")
     data = request.get_json()
     result = login(data)
     return result

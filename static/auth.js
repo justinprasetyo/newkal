@@ -15,10 +15,7 @@ const logoutConfirmBtn = document.getElementById('logout-confirm');
 const logoutCancelBtn = document.getElementById('logout-cancel');
 
 loginBtn.addEventListener('click', async () => { // TODO: switch to api()
-    if (loginUsername.value == "" || loginPassword.value == "") {
-        loginWarningTxt.textContent = 'Invalid login input'
-        return 'Invalid login input', 400
-    } 
+    loginWarningTxt.textContent = "";
     showLoading()
     try {
         await api('/api/login', {
@@ -36,16 +33,14 @@ loginBtn.addEventListener('click', async () => { // TODO: switch to api()
     } catch(error) {
         if (error?.status == 429) loginWarningTxt.textContent = error?.message;
         if (error?.status == 401) loginWarningTxt.textContent = "Invalid username or password, " + error?.message;
+        if (error?.status == 400) loginWarningTxt.textContent = error?.message;
     } finally {
         hideLoading()
     }
 })
 
 registerBtn.addEventListener('click', async () => { // TODO: switch to api()
-    if (loginUsername.value == "" || loginPassword.value == "") {
-        loginWarningTxt.textContent = 'Invalid login input'
-        return 'Invalid login input', 400
-    } 
+    loginWarningTxt.textContent = "";
     showLoading()
     try {
         await api('/api/register', {
@@ -63,6 +58,7 @@ registerBtn.addEventListener('click', async () => { // TODO: switch to api()
     } catch(error) {
         if (error?.status == 429) loginWarningTxt.textContent = error?.message;
         if (error?.status == 409) loginWarningTxt.textContent = "Username already taken, " + error?.message;
+        if (error?.status == 400) loginWarningTxt.textContent = error?.message;
     } finally {
         hideLoading()
     }
