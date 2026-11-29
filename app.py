@@ -11,7 +11,7 @@ from security import login, register, logout, login_required, user_today, get_us
 from database import create_topic, get_alltopics, load_topics, get_topicById, delete_topicById
 from retention import complete_review, undo_review, get_ontime_percentage, get_streak
 from dailylog import create_daily_log, load_daily_logs, get_daily_logById, delete_logById, edit_log_description
-from errors import AppError, Invalid
+from errors import AppError, Invalid, Conflict
 from inbox import get_allreviews_today
 
 load_dotenv()
@@ -50,6 +50,7 @@ def register_user():
 @app.route('/api/login', methods=['POST'])
 @limiter.limit("5 per 5 minutes")
 def login_user():
+    if 'user_id' in session: raise Conflict("You are already logged in.")
     data = request.get_json()
     result = login(data)
     return result
@@ -152,7 +153,7 @@ def list_daily_logs():
 def load_logContent():
     data = request.get_json() 
     
-    if data is None:
+    if data is None or "id" not in data:
         return jsonify({"error": "No valid data received"}), 400
     
     return jsonify(get_daily_logById(session['user_id'], data['id']))
@@ -162,7 +163,7 @@ def load_logContent():
 def update_description():
     data = request.get_json() 
     
-    if data is None:
+    if data is None or "id" not in data or "description" not in data:
         return jsonify({"error": "No valid data received"}), 400
 
     edit_log_description(session['user_id'], data['id'], data['description'])

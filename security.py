@@ -58,7 +58,7 @@ def logout():
 def get_username(user_id):
     with get_db() as conn, conn.cursor() as cur:
         cur.execute("SELECT username FROM users WHERE id = %s", (user_id,))
-        username = cur.fetchone()
+        username = cur.fetchone()[0]
 
         if username is None:
             raise NotFound("username not found")

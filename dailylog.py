@@ -78,8 +78,11 @@ def edit_log_description(user_id, id, desc):
             UPDATE daily_log
             SET description = %s
             WHERE id = %s AND user_id = %s
+            RETURNING id
         """, (
             desc, id, user_id
         ))
+        topic = cur.fetchone()
+        if topic is None:
+            raise NotFound("Daily log is not found.")
         conn.commit()
-        return '', 204
