@@ -14,7 +14,7 @@
 .prompt label {
   flex: 1 1 100%;
   margin: 0;
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   font-weight: 600;
   font-size: 1.35rem;
   color: var(--ink);
@@ -22,7 +22,7 @@
 
 .prompt input {
   flex: 1 1 320px;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-size: 1.1rem;
   padding: 14px 16px;
   border: 1px solid var(--line);
@@ -43,7 +43,7 @@
 }
 
 .prompt button {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-weight: 600;
   font-size: 1.05rem;
   padding: 14px 28px;

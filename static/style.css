@@ -23,7 +23,7 @@
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: var(--font);
   font-size: 16px;
   line-height: 1.5;
   margin: 0;
@@ -31,7 +31,7 @@ body {
 }
 
 h1 {
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   font-weight: 600;
   color: var(--accent);
   font-size: 1.6rem;
@@ -59,7 +59,7 @@ h1 {
 
 #month-label {
   flex: 1;
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   font-weight: 500;
   font-size: 1.1rem;
   color: var(--ink);
@@ -141,7 +141,7 @@ h1 {
 
 #all-topics-btn {
   visibility: hidden;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-weight: 500;
   background: var(--accent);
   color: var(--surface);
@@ -210,7 +210,7 @@ h1 {
 }
 
 .skill-row-btn th, .log-row-btn th {
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   font-weight: 500;
   text-align: left;
   padding: 16px 8px;
@@ -231,7 +231,7 @@ h1 {
 
 /* ---- Stats panel ---- */
 .name-header {
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   font-size: 1.4rem;
   font-weight: 600;
   color: var(--ink);
@@ -247,7 +247,7 @@ h1 {
 }
 
 .sub-header {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--ink-muted);
@@ -262,7 +262,7 @@ h1 {
 
 #skill-level {
   display: inline-block;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-size: 0.8rem;
   font-weight: 600;
   padding: 4px 10px;
@@ -273,7 +273,7 @@ h1 {
 }
 
 #complete-skill-review {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-weight: 500;
   background: var(--accent);
   color: var(--surface);
@@ -304,7 +304,7 @@ h1 {
   background: none;
   border: 1px solid var(--line);
   color: var(--ink-muted);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   padding: 8px 14px;
   cursor: pointer;
   width: 100%;
@@ -363,7 +363,7 @@ h1 {
 .delete-log-confirmation h4,
 .undo-review-confirmation h4,
 .logout-confirmation h4 {
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   font-size: 1.2rem;
   color: var(--ink);
   margin: 0;
@@ -382,7 +382,7 @@ h1 {
 }
 
 .finish-review-rating {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-weight: 600;
   font-size: 0.8rem;
   border: none;
@@ -425,7 +425,7 @@ h1 {
 }
 
 .tab-btn {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-weight: 500;
   font-size: 0.9rem;
   background: none;

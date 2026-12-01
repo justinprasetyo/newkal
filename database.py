@@ -69,8 +69,6 @@ def init_db(): #initialize table on startup
 
         conn.commit()
 
-init_db()
-
 def formatDates(obj):
     if 'created_at' in obj:
         obj['created_at'] = obj['created_at'].isoformat()
@@ -160,3 +158,6 @@ def delete_alltopics(user_id):
             user_id,
         ))
         conn.commit()
+
+if __name__ == "__main__":
+    init_db()

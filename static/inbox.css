@@ -46,7 +46,7 @@
 
 .inbox-table td,
 .inbox-table th {
-  font-family: 'Lora', serif;
+  font-family: var(--font);
   font-weight: 500;
   font-size: 1rem;
   text-align: left;
@@ -57,7 +57,7 @@
 
 .inbox-rating {
   display: inline-block;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font);
   font-size: 0.8rem;
   font-weight: 600;
   padding: 2px 8px;

@@ -1,0 +1,421 @@
+/* =====================================================================
+   newkal theme: pastel tiles + one loud red
+   Load this AFTER style.css, navbar.css, inbox.css, prompt.css, login.css.
+   Everything here is driven by the tokens in :root, so most tweaks are one line.
+   ===================================================================== */
+
+:root {
+  --bg: #EDEFEA;            /* the logo's sage ground */
+  --surface: #FFFFFF;
+  --ink: #141414;
+  --ink-muted: #5F645C;
+  --line: #DADED5;
+
+  --accent: #CC0000;        /* the wordmark red */
+  --accent-hover: #A30000;
+  --accent-soft: rgba(204, 0, 0, 0.08);
+
+  /* the pastel tiles from the logo */
+  --tile-blue: #BAD8F2;
+  --tile-slate: #CFD6DC;
+  --tile-green: #D5EBB7;
+
+  /* level ramp: cool to hot, like the flame. strong = dots/borders, tile = fills */
+  --level-0: #9FB0BE;   --level-0-tile: #CFD6DC;
+  --level-1: #5FA2E0;   --level-1-tile: #BAD8F2;
+  --level-2: #7CC46A;   --level-2-tile: #D5EBB7;
+  --level-3: #FC9700;   --level-3-tile: #FFE29A;
+  --level-4: #FC4C00;   --level-4-tile: #FFC4A3;
+
+  /* shape scale: tiles, cards, pills */
+  --r-tile: 12px;
+  --r-card: 24px;
+  --r-pill: 999px;
+
+  --font: 'Rubik', system-ui, sans-serif;
+}
+
+/* ---------- base ---------- */
+body { font-family: var(--font); background: var(--bg); color: var(--ink); }
+button, input, textarea { font-family: var(--font); }
+h1 { font-family: var(--font); font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+::selection { background: var(--tile-blue); }
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- nav ---------- */
+.nav-bar {
+  background: rgba(237, 239, 234, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- shared button styles ---------- */
+#complete-skill-review,
+.prompt button,
+.logged-out-view #login-btn,
+#daily-subject-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--r-pill);
+  padding: 12px 26px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+#complete-skill-review:hover,
+.prompt button:hover,
+.logged-out-view #login-btn:hover,
+#daily-subject-btn:hover { background: var(--accent-hover); }
+#complete-skill-review:active,
+.prompt button:active,
+.logged-out-view #login-btn:active { transform: translateY(1px); }
+#complete-skill-review:disabled {
+  background: var(--line);
+  color: var(--ink-muted);
+  cursor: not-allowed;
+}
+
+#undo-skill-review {
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-pill);
+  padding: 10px 22px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+#undo-skill-review:hover { background: var(--ink); color: #fff; }
+
+#delete-skill-review, #delete-log {
+  background: transparent;
+  color: var(--ink-muted);
+  border: 2px solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 10px 18px;
+  font-weight: 600;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+#delete-skill-review:hover, #delete-log:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ---------- calendar: a mosaic of tiles, like the logo ---------- */
+.calendar-nav { gap: 10px; }
+#month-label {
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+#prev-month-btn, #next-month-btn, #today-month-btn {
+  background: var(--surface);
+  color: var(--ink);
+  border: none;
+  border-radius: var(--r-pill);
+  height: 36px;
+  padding: 0 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+#prev-month-btn, #next-month-btn { width: 36px; padding: 0; border-radius: 50%; }
+#prev-month-btn:hover, #next-month-btn:hover, #today-month-btn:hover {
+  background: var(--ink);
+  color: #fff;
+  border: none;
+}
+
+.calendar { gap: 8px; background: none; border: none; box-shadow: none; }
+.day-cell {
+  background: var(--surface);
+  border-radius: var(--r-tile);
+  padding: 8px 10px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.day-cell:hover {
+  background: var(--tile-blue);
+  box-shadow: none;
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+.day-cell.empty { background: transparent; }
+.day-cell.empty:hover { background: transparent; transform: none; box-shadow: none; }
+.day-cell .due-ticks { bottom: 8px; left: 10px; gap: 4px; }
+.due-tick { width: 9px; height: 9px; }
+
+#all-topics-btn {
+  background: var(--ink);
+  color: #fff;
+  border: none;
+  border-radius: var(--r-pill);
+  padding: 10px 22px;
+  font-weight: 600;
+}
+#all-topics-btn:hover { background: var(--accent); }
+
+/* ---------- prompt: the blue tile behind the wordmark ---------- */
+.prompt {
+  background: var(--tile-blue);
+  border: none;
+  border-radius: var(--r-card);
+  box-shadow: none;
+  padding: 28px 32px;
+}
+.prompt label {
+  font-weight: 800;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.prompt input {
+  background: var(--surface);
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 14px 18px;
+  color: var(--ink);
+}
+.prompt input::placeholder { color: var(--ink-muted); }
+.prompt input:focus { border-color: var(--accent); box-shadow: none; outline: none; }
+
+/* ---------- inbox ---------- */
+.inbox {
+  background: var(--surface);
+  border: none;
+  border-radius: var(--r-card);
+  box-shadow: none;
+  padding: 24px 24px 12px;
+}
+#inbox-greeting { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+.inbox-table { border-collapse: separate; border-spacing: 0 8px; }
+.inbox-table tbody tr { border-bottom: none; }
+.inbox-table td, .inbox-table th {
+  background: var(--bg);
+  border: none;
+  padding: 14px 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.inbox-table td:first-child, .inbox-table th:first-child { border-radius: var(--r-tile) 0 0 var(--r-tile); }
+.inbox-table td:last-child, .inbox-table th:last-child { border-radius: 0 var(--r-tile) var(--r-tile) 0; }
+.inbox-table tbody tr:hover { background: transparent; }
+.inbox-table tbody tr:hover > * { background: var(--tile-blue); }
+.inbox-table .inbox-task.done { background: transparent; }
+.inbox-table .inbox-task.done > * { background: var(--tile-green); }
+
+/* ---------- drawers ---------- */
+.skills-list, .stats, .log {
+  background: var(--surface);
+  border-left: none;
+  border-radius: 28px 0 0 28px;
+  box-shadow: -16px 0 48px rgba(20, 20, 20, 0.10);
+}
+#skills-list-close-btn, #stats-close-btn, #log-close-btn {
+  width: 40px;
+  height: 40px;
+  top: 20px;
+  right: 20px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 22px;
+  display: grid;
+  place-items: center;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+#skills-list-close-btn:hover, #stats-close-btn:hover, #log-close-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: none;
+}
+
+/* rows become little tiles */
+.skills-list table { border-collapse: separate; border-spacing: 0 8px; }
+.skill-row-btn, .log-row-btn { border-bottom: none; }
+.skill-row-btn th, .log-row-btn th {
+  background: var(--bg);
+  border-radius: var(--r-tile);
+  font-weight: 600;
+  padding: 16px 18px;
+  transition: background 0.15s ease;
+}
+.skill-row-btn:hover, .skill-row-btn:focus,
+.log-row-btn:hover, .log-row-btn:focus,
+.skill-row-btn:active, .log-row-btn:active { background: transparent; }
+.skill-row-btn:hover th, .skill-row-btn:focus th,
+.log-row-btn:hover th, .log-row-btn:focus th { background: var(--tile-blue); }
+
+/* tabs: a segmented pill */
+.tab-group {
+  background: var(--bg);
+  border-bottom: none;
+  border-radius: var(--r-pill);
+  padding: 4px;
+  gap: 4px;
+  margin-bottom: 16px;
+  width: fit-content;
+}
+.tab-btn {
+  border: none;
+  border-radius: var(--r-pill);
+  margin-bottom: 0;
+  padding: 8px 18px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.tab-btn:hover { color: var(--ink); }
+.tab-btn.active { background: var(--ink); color: #fff; border: none; }
+.tab-btn.active:hover { color: #fff; }
+
+/* stats panel */
+.name-header {
+  font-weight: 800;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-bottom: 20px;
+}
+.sub-header {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+.sub-headers-group p { font-size: 1.1rem; font-weight: 500; }
+#skill-level {
+  border: 2px solid var(--level-0);   /* JS recolours this per level */
+  border-radius: var(--r-pill);
+  background: transparent;
+  padding: 4px 14px;
+  font-weight: 600;
+}
+.log-description-edit-tools textarea {
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  width: 100%;
+  resize: vertical;
+}
+.log-description-edit-tools textarea:focus { border-color: var(--accent); outline: none; }
+
+/* ---------- modals ---------- */
+.finish-review-confirmation, .delete-review-confirmation, .topic-term-confirmation,
+.delete-log-confirmation, .undo-review-confirmation, .logout-confirmation {
+  background: var(--surface);
+  border: none;
+  border-radius: 28px;
+  box-shadow: 0 24px 64px rgba(20, 20, 20, 0.22);
+  padding: 36px 32px;
+}
+.finish-review-confirmation h4, .delete-review-confirmation h4, .topic-term-confirmation h4,
+.delete-log-confirmation h4, .undo-review-confirmation h4, .logout-confirmation h4 {
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+:is(.finish-review-confirmation, .delete-review-confirmation, .topic-term-confirmation,
+    .delete-log-confirmation, .undo-review-confirmation, .logout-confirmation) button {
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--r-pill);
+  padding: 10px 22px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+:is(.finish-review-confirmation, .delete-review-confirmation, .topic-term-confirmation,
+    .delete-log-confirmation, .undo-review-confirmation, .logout-confirmation) button:hover {
+  background: var(--ink);
+  color: #fff;
+}
+:is(.finish-review-confirmation, .delete-review-confirmation, .topic-term-confirmation,
+    .delete-log-confirmation, .undo-review-confirmation, .logout-confirmation) button[id$="-confirm"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+:is(.finish-review-confirmation, .delete-review-confirmation, .topic-term-confirmation,
+    .delete-log-confirmation, .undo-review-confirmation, .logout-confirmation) button[id$="-confirm"]:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+/* rating buttons: pastel tiles that fill in on hover */
+.finish-review-confirmation .finish-review-rating {
+  border: 2px solid transparent;
+  border-radius: var(--r-pill);
+  color: var(--ink);
+  padding: 10px 18px;
+  font-weight: 600;
+  filter: none;
+}
+.finish-review-confirmation .finish-review-rating[value="0"]   { background: var(--level-0-tile); }
+.finish-review-confirmation .finish-review-rating[value="25"]  { background: var(--level-1-tile); }
+.finish-review-confirmation .finish-review-rating[value="50"]  { background: var(--level-2-tile); }
+.finish-review-confirmation .finish-review-rating[value="75"]  { background: var(--level-3-tile); }
+.finish-review-confirmation .finish-review-rating[value="100"] { background: var(--level-4-tile); }
+.finish-review-confirmation .finish-review-rating[value="0"]:hover   { background: var(--level-0); color: var(--ink); }
+.finish-review-confirmation .finish-review-rating[value="25"]:hover  { background: var(--level-1); color: var(--ink); }
+.finish-review-confirmation .finish-review-rating[value="50"]:hover  { background: var(--level-2); color: var(--ink); }
+.finish-review-confirmation .finish-review-rating[value="75"]:hover  { background: var(--level-3); color: var(--ink); }
+.finish-review-confirmation .finish-review-rating[value="100"]:hover { background: var(--level-4); color: var(--ink); }
+
+/* ---------- toast and loading bar ---------- */
+.error-popup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: auto;
+  max-width: min(560px, 92vw);
+  border: none;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: #fff;
+  padding: 12px 22px;
+  box-shadow: 0 12px 32px rgba(20, 20, 20, 0.25);
+}
+.error-popup::before {
+  content: "";
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.error-popup p { color: #fff; font-weight: 500; margin: 0; }
+#loading-bar { height: 4px; border-radius: 0 4px 4px 0; background: var(--accent); }
+
+/* ---------- login ---------- */
+.logged-out-view input {
+  background: var(--surface);
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 14px 18px;
+  width: min(320px, 90vw);
+  font-size: 1rem;
+}
+.logged-out-view input:focus { border-color: var(--accent); outline: none; }
+.logged-out-view #login-btn { width: min(320px, 90vw); }
+.logged-out-view #register-btn {
+  background: none;
+  color: var(--ink);
+  border: none;
+  padding: 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.logged-out-view #register-btn:hover { background: none; color: var(--accent); }

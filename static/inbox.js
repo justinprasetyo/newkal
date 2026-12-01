@@ -31,12 +31,12 @@ export async function loadInbox() {
         newRow.id = rev?.id;
 
         const due_col = document.createElement("th");
-        due_col.textContent = 'today!';
+        due_col.textContent = 'due today!';
         if (rev?.next_review > todayStr) {
             due_col.textContent = '(DONE)';
             completed += 1;
         } else if (rev?.next_review < todayStr) {
-            due_col.textContent = `OVERDUE (${rev?.next_review})`;
+            due_col.textContent = `overdue! (${rev?.next_review})`;
         }
         newRow.append(due_col);
 
