@@ -1,6 +1,7 @@
 in progress (not high priority): grey out Done button for those reviews in css
 
-**SAFETY**: Disable submit buttons while loading
+**SAFETY**: Disable submit buttons while loading 
++ maxcharacter of topic/daily log input in backend throw an error.
 
 **BUG**: 
 

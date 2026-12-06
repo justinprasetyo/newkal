@@ -1,7 +1,5 @@
 /* =====================================================================
    newkal theme: pastel tiles + one loud red
-   Load this AFTER style.css, navbar.css, inbox.css, prompt.css, login.css.
-   Everything here is driven by the tokens in :root, so most tweaks are one line.
    ===================================================================== */
 
 :root {
@@ -21,7 +19,7 @@
   --tile-green: #D5EBB7;
 
   /* level ramp: cool to hot, like the flame. strong = dots/borders, tile = fills */
-  --level-0: #9FB0BE;   --level-0-tile: #CFD6DC;
+  --level-0: #7593ae;   --level-0-tile: #CFD6DC;
   --level-1: #5FA2E0;   --level-1-tile: #BAD8F2;
   --level-2: #7CC46A;   --level-2-tile: #D5EBB7;
   --level-3: #FC9700;   --level-3-tile: #FFE29A;
@@ -193,6 +191,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   border-radius: var(--r-card);
   box-shadow: none;
   padding: 24px 24px 12px;
+  width: fit-content;
 }
 #inbox-greeting { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
 .inbox-table { border-collapse: separate; border-spacing: 0 8px; }
@@ -242,12 +241,24 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .skills-list table { border-collapse: separate; border-spacing: 0 8px; }
 .skill-row-btn, .log-row-btn { border-bottom: none; }
 .skill-row-btn th, .log-row-btn th {
-  background: var(--bg);
+  background: rgb(246, 246, 246);
   border-radius: var(--r-tile);
   font-weight: 600;
   padding: 16px 18px;
   transition: background 0.15s ease;
 }
+
+.skill-row-btn.completed th { background: rgb(224, 224, 224);}
+
+.skill-row-btn th:first-child { border-radius: 10px 0 0 10px; }
+.skill-row-btn th:last-child  { border-radius: 0 10px 10px 0; }
+
+.skill-row-btn th:last-child[id="Beginner"] { color: var(--level-0); }
+.skill-row-btn th:last-child[id="Washed"] { color: var(--level-1); }
+.skill-row-btn th:last-child[id="Intermediate"] { color: var(--level-2); }
+.skill-row-btn th:last-child[id="Advanced"] { color: var(--level-3); }
+.skill-row-btn th:last-child[id="Mastered"] { color: var(--level-4); }
+
 .skill-row-btn:hover, .skill-row-btn:focus,
 .log-row-btn:hover, .log-row-btn:focus,
 .skill-row-btn:active, .log-row-btn:active { background: transparent; }

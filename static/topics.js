@@ -78,11 +78,12 @@ export function openSkillsPanel(skills_list, dateKey) {
         const mastery_col = document.createElement("th")
         name_col.textContent = skill["name"]
         mastery_col.textContent = skill["level"]
+        mastery_col.id = skill["level"]
         newRow.append(name_col)
         newRow.append(mastery_col)
 
         if (skill['next_review'] > dateKey.slice(0, 10)) {
-            newRow.style.background = '#d9d9dcb6';
+            newRow.classList.add("completed")
         } //grey out completed topics
 
         skillsTable.append(newRow)
