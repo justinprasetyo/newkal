@@ -19,8 +19,18 @@ connection_pool = psycopg2.pool.ThreadedConnectionPool(
 
 @contextmanager
 def get_db():
-    #return psycopg2.connect(DATABASE_URL) #use when deploying
-    conn = connection_pool.getconn()
+    #return psycopg2.connect(DATABASE_URL) #(if no pool)
+    conn = None
+    for _ in range(3): #loop in case the next conn is still bad (limit to 3 times)
+        conn = connection_pool.getconn()
+        try:
+            conn.cursor().execute("SELECT 1")
+            break
+        except (psycopg2.OperationalError, psycopg2.InterfaceError):
+            connection_pool.putconn(conn, close=True)
+    else:
+        raise RuntimeError("couldn't get a working DB connection")
+    
     try:
         yield conn
         conn.commit()
