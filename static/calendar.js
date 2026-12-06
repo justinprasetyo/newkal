@@ -105,6 +105,9 @@ export function renderCalendar(year, month, reviewsByDate, dailylogByDate) {
 };
 
 prevMonthBtn.addEventListener('click', async () => {
+    currentDate.setMonth(currentDate.getMonth() - 1);
+    renderCalendar(currentDate.getFullYear(), currentDate.getMonth(), {}, {})
+
     const [topicsResponse, logsResponse] = await Promise.all([
         fetch('/api/topics'), fetch('/api/daily_logs')
     ]);
@@ -114,12 +117,13 @@ prevMonthBtn.addEventListener('click', async () => {
         logsResponse.json()
     ]);
 
-        currentDate.setMonth(currentDate.getMonth() - 1);
-        renderCalendar(currentDate.getFullYear(), currentDate.getMonth(), topics, logs)
-    }
-);
+    renderCalendar(currentDate.getFullYear(), currentDate.getMonth(), topics, logs)
+});
 
 nextMonthBtn.addEventListener('click', async () => {
+    currentDate.setMonth(currentDate.getMonth() + 1);
+    renderCalendar(currentDate.getFullYear(), currentDate.getMonth(), {}, {})
+
     const [topicsResponse, logsResponse] = await Promise.all([
         fetch('/api/topics'), fetch('/api/daily_logs')
     ]);
@@ -129,15 +133,17 @@ nextMonthBtn.addEventListener('click', async () => {
         logsResponse.json()
     ]);
 
-    currentDate.setMonth(currentDate.getMonth() + 1);
     renderCalendar(currentDate.getFullYear(), currentDate.getMonth(), topics, logs)
 });
 
 todayMonthBtn.addEventListener('click', async () => {
-    const reviewsList = await api('/api/topics', {}, true, true)
-    const daily_logsList = await api('/api/daily_logs', {}, true, true)
     const today = new Date()
     currentDate.setMonth(today.getMonth())
     currentDate.setFullYear(today.getFullYear())
+    renderCalendar(currentDate.getFullYear(), currentDate.getMonth(), {}, {})
+
+    const reviewsList = await api('/api/topics', {}, true, true)
+    const daily_logsList = await api('/api/daily_logs', {}, true, true)
+
     renderCalendar(currentDate.getFullYear(), currentDate.getMonth(), reviewsList, daily_logsList)
 });
