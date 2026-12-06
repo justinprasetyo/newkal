@@ -19,22 +19,16 @@ connection_pool = psycopg2.pool.ThreadedConnectionPool(
 
 @contextmanager
 def get_db():
-    conn = pool.getconn()
-    broken = False
+    #return psycopg2.connect(DATABASE_URL) #use when deploying
+    conn = connection_pool.getconn()
     try:
         yield conn
         conn.commit()
-    except (psycopg2.OperationalError, psycopg2.InterfaceError):
-        broken = True
-        raise
     except Exception:
-        try:
-            conn.rollback()
-        except Exception:
-            broken = True
+        conn.rollback()
         raise
     finally:
-        pool.putconn(conn, close=broken or bool(conn.closed))
+        connection_pool.putconn(conn)
 
 def init_db(): #initialize table on startup
     with get_db() as conn, conn.cursor() as cur:
