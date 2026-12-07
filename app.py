@@ -78,7 +78,7 @@ def uploadInput():
         return jsonify({"error": "No valid data received"}), 400
 
     today = user_today()
-    if data['daily_log'] and data['daily_log'] == True:
+    if 'daily_log' in data and data['daily_log'] == True:
         obj = {'name': data['input'], 'created_at': today, 'description': ''}
         create_daily_log(session['user_id'], obj)
         print('short term topic created')

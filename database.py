@@ -5,7 +5,7 @@ from datetime import date, datetime, timedelta
 from dotenv import load_dotenv
 from contextlib import contextmanager
 import os
-from errors import NotFound
+from errors import NotFound, Invalid
 
 load_dotenv()
 DATABASE_URL = os.environ["DATABASE_URL"]
@@ -87,6 +87,7 @@ def formatDates(obj):
         obj['next_review'] = obj['next_review'].isoformat()
 
 def create_topic(user_id, topic_obj):
+    if len(topic_obj['name']) > 60: raise Invalid("Topic name is too long.")
     with get_db() as conn, conn.cursor() as cur:
         cur.execute("""
             INSERT INTO topics (name, progress, created_at, interval_step, next_review, level, review_log, user_id)

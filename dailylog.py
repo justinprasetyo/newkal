@@ -1,8 +1,9 @@
 from psycopg2.extras import RealDictCursor
 from database import get_db, formatDates
-from errors import NotFound
+from errors import NotFound, Invalid
 
 def create_daily_log(user_id, topic_obj):
+    if len(topic_obj['name']) > 60: raise Invalid("Log name is too long.")
     with get_db() as conn, conn.cursor() as cur:
         cur.execute("""
             INSERT INTO daily_log (name, created_at, description, user_id)
@@ -72,6 +73,7 @@ def delete_logById(user_id, id):
         conn.commit()
 
 def edit_log_description(user_id, id, desc):
+     if len(desc) > 800: raise Invalid("Log description is too long.")
      with get_db() as conn, conn.cursor(cursor_factory=RealDictCursor) as cur:
         cur.execute("""
             UPDATE daily_log
