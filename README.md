@@ -157,4 +157,4 @@ Because serverless Postgres can suspend and drop idle connections, `get_db()` te
 
 ## Feedback
 
-NewKal is early and actively changing. If something breaks, confuses you, or annoys you, open an issue or tell me directly. That's the most useful thing you can do.
+NewKal is early and actively changing. If something breaks, confuses you, or annoys you, open an issue or tell me directly. That's the most useful thing you can do!

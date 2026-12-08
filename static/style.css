@@ -534,6 +534,8 @@ h1 {
   .skills-list, .stats, .log {
     width: 100vw;
     min-width: 0;
+    height: 100dvh;          /* the visible height, minus browser toolbars */
+    max-height: 100dvh;
   }
   .calendar, .calendar-nav {
     max-width: 100%;

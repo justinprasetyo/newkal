@@ -67,5 +67,5 @@ def test_invalid_undo_is_rejected(client, make_user, make_topic, login_as):
 def test_make_topic_with_long_name(client, make_user, login_as):
     uid = make_user()
     login_as(uid)
-    r = client.post("/api/topics", json={"input": """aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"""})
+    r = client.post("/api/topics", json={"input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"})
     assert r.status_code == 400 # this is 61 chars; 1 char above the limit
