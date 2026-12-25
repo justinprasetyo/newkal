@@ -430,3 +430,69 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   text-underline-offset: 3px;
 }
 .logged-out-view #register-btn:hover { background: none; color: var(--accent); }
+
+/* ---------- topic end date ---------- */
+.edit-end-review-date {
+  display: none;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 4px;
+}
+.edit-end-review-date.active { display: flex; }
+
+#end-review-date {
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 8px 14px;
+  font-family: var(--font);
+  font-weight: 500;
+}
+#end-review-date:focus { border-color: var(--accent); }
+
+/* small quiet pill, like delete */
+#edit-end-review-date-btn {
+  background: transparent;
+  color: var(--ink-muted);
+  border: 2px solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 4px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  width: fit-content;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+#edit-end-review-date-btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+/* red pill, like main action buttons */
+#done-end-review-date-btn {
+  background: var(--accent);
+  color: #fff;
+  border: 2px solid var(--accent);
+  border-radius: var(--r-pill);
+  padding: 8px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+#done-end-review-date-btn:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+#done-end-review-date-btn:active { transform: translateY(1px); }
+
+.end-date-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.end-date-row p { margin: 0; }
+
+/* to make the editale date replace the <p> date */
+.end-date-row:has(+ .edit-end-review-date.active) { display: none; }
