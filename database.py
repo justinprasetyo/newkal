@@ -42,9 +42,6 @@ def get_db():
 
 def init_db(): #initialize table on startup
     with get_db() as conn, conn.cursor() as cur:
-        #cur.execute("DROP TABLE IF EXISTS topics CASCADE;")
-        #cur.execute("DROP TABLE IF EXISTS daily_log CASCADE;")
-        #cur.execute("DROP TABLE IF EXISTS users CASCADE;")
         cur.execute("""
             CREATE TABLE IF NOT EXISTS users (
                 id SERIAL PRIMARY KEY,
@@ -63,6 +60,7 @@ def init_db(): #initialize table on startup
                 next_review DATE NOT NULL DEFAULT CURRENT_DATE,
                 level TEXT NOT NULL,
                 review_log JSONB NOT NULL DEFAULT '[]'::jsonb,
+                end_date DATE
                 user_id INTEGER REFERENCES users(id)
             );
         """)
@@ -86,6 +84,9 @@ def formatDates(obj):
     if 'next_review' in obj:
         obj['next_review'] = obj['next_review'].isoformat()
 
+    if 'end_date' in obj and obj['end_date'] is not None:
+        obj['end_date'] = obj['end_date'].isoformat()
+
 def create_topic(user_id, topic_obj):
     if len(topic_obj['name']) > 60: raise Invalid("Topic name is too long.")
     with get_db() as conn, conn.cursor() as cur:
@@ -98,10 +99,22 @@ def create_topic(user_id, topic_obj):
         ))
         conn.commit()
 
+def edit_topic_end_date(user_id, topic_id, new_date):
+    with get_db() as conn, conn.cursor() as cur:
+        cur.execute("""
+            UPDATE topics
+            SET end_date = %s
+            WHERE id = %s AND user_id = %s
+        """, (
+            new_date, topic_id, user_id
+        ))
+        conn.commit()
+    return new_date.isoformat() if new_date is not None else None
+
 def get_topicById(user_id, id):
     with get_db() as conn, conn.cursor(cursor_factory=RealDictCursor) as cur:
         cur.execute("""
-            SELECT id, name, progress, created_at, interval_step, next_review, level, review_log
+            SELECT id, name, progress, created_at, interval_step, next_review, level, review_log, end_date
             FROM topics
             WHERE id = %s AND user_id = %s
         """, (
@@ -111,12 +124,14 @@ def get_topicById(user_id, id):
         topic = cur.fetchone()
         if topic is None: 
             raise NotFound("Topic is not found.")
-        return dict(topic)
+        dict_topic = dict(topic)
+        formatDates(dict_topic)
+        return dict_topic
 
 def get_alltopics(user_id):
     with get_db() as conn, conn.cursor(cursor_factory=RealDictCursor) as cur:
         cur.execute("""
-            SELECT id, name, progress, created_at, interval_step, next_review, level, review_log
+            SELECT id, name, progress, created_at, interval_step, next_review, level, review_log, end_date
             FROM topics
             WHERE user_id = %s
             ORDER BY next_review

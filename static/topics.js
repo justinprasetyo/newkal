@@ -28,6 +28,12 @@ const undoReviewConfirmation = document.getElementById('undo-review-confirmation
 const undoReviewConfirmBtn = document.getElementById('undo-review-confirm');
 const undoReviewCancelBtn = document.getElementById('undo-review-cancel');
 
+const endDateEditor = document.querySelector(".edit-end-review-date");
+const endDateTxt = document.getElementById("end-review-date-text");
+const endDateEditorBtn = document.getElementById("edit-end-review-date-btn");
+const endDateEditorConfirmBtn = document.getElementById("done-end-review-date-btn");
+const endDateEditorRemoveBtn = document.getElementById("remove-end-review-date-btn");
+
 async function updateReviewById(id, rating) {
     let ratingInt = parseInt(rating);
     if (Number.isNaN(ratingInt)) return 'Invalid rating', 400;
@@ -104,17 +110,22 @@ export async function openStatsPanel(skill_id) {
     topicRetRate.textContent = Math.min(obj['progress'], 100) + '%'
     topicNextInterval.textContent = obj['next_review']
     topicLevel.textContent = obj['level']
+    console.log(obj['end_date'])
+    endDateTxt.textContent = obj['end_date'] ?? "None"
     deleteSkillReviewBtn.value = obj['id']
     completeSkillReviewBtn.value = obj['id']
     undoReviewBtn.value = obj['id']
+    endDateEditorBtn.value = obj['id']
 }
 
 skillsPanelCloseBtn.addEventListener('click', () => {
     skillsList.classList.remove('active')
+    endDateEditor.classList.remove('active')
 });
 
 statsPanelCloseBtn.addEventListener('click', () => {
     statsPanel.classList.remove('active')
+    endDateEditor.classList.remove('active')
 });
 
 completeReviewCancel.addEventListener('click', () => {
@@ -225,3 +236,43 @@ ratingButtons.forEach((btn) => {
         
     });     
 });
+
+endDateEditorBtn.addEventListener('click', () => {
+    endDateEditor.classList.add("active");
+}) 
+
+endDateEditorRemoveBtn.addEventListener('click', async () => {
+    endDateEditor.classList.remove("active");
+    
+    await api('/api/topics/update/end_date', {
+        method: "POST",
+        headers: {
+            'Content-type': 'application/json'
+        },
+        body: JSON.stringify({
+            'id': endDateEditorBtn.value,
+            'new_date': null
+            })
+        }, false, true)
+    
+    endDateTxt.textContent = "None"
+}) 
+
+endDateEditorConfirmBtn.addEventListener('click', async () => {
+    //api call to change end date review for that topic here
+    const endDateInput = document.getElementById("end-review-date");
+    endDateEditor.classList.remove("active");
+    
+    const result = await api('/api/topics/update/end_date', {
+        method: "POST",
+        headers: {
+            'Content-type': 'application/json'
+        },
+        body: JSON.stringify({
+            'id': endDateEditorBtn.value,
+            'new_date': endDateInput.value
+            })
+        }, false, true)
+    
+    endDateTxt.textContent = result['new_date'] ?? endDateTxt.textContent
+}) 

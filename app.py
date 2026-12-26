@@ -7,8 +7,9 @@ from dotenv import load_dotenv
 from werkzeug.middleware.proxy_fix import ProxyFix
 import os
 
+from datetime import date
 from security import login, register, logout, login_required, user_today, get_username, VALID_TIMEZONES
-from database import create_topic, get_alltopics, load_topics, get_topicById, delete_topicById
+from database import create_topic, get_alltopics, load_topics, get_topicById, delete_topicById, edit_topic_end_date
 from retention import complete_review, undo_review, get_ontime_percentage, get_streak
 from dailylog import create_daily_log, load_daily_logs, get_daily_logById, delete_logById, edit_log_description
 from errors import AppError, Invalid, Conflict
@@ -124,6 +125,26 @@ def update_topicInterval():
 
     leveled_up = complete_review(session['user_id'], data['id'], data['rating'])
     return jsonify(leveled_up)
+
+@app.route('/api/topics/update/end_date', methods=['POST'])
+@login_required
+def update_topicEndDate():
+    data = request.get_json() 
+    
+    if data is None or "id" not in data or "new_date" not in data:
+        return jsonify({"error": "No valid data received"}), 400
+
+    if data["new_date"] is None:
+        new_date = edit_topic_end_date(session['user_id'], data['id'], None)
+        return jsonify({'new_date': None})
+
+    try:
+        end_date = date.fromisoformat(data['new_date'])
+    except (ValueError, TypeError):
+        return jsonify({"error": "invalid date"}), 400
+
+    new_date = edit_topic_end_date(session['user_id'], data['id'], end_date)
+    return jsonify({'new_date': new_date})
 
 @app.route('/api/topics/undo', methods=['POST'])
 @login_required
