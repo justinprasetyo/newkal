@@ -141,13 +141,13 @@ def undo_review(user_id, id):
             return {'level_down': True, 'level': levels[level], 'progress': mastery, 'old_progress': old_progress}
         return {'level_down': False, 'level': levels[level], 'progress': mastery, 'old_progress': old_progress}
 
-def get_ontime_percentage(user_id): #700-800ms
+def get_ontime_percentage(user_id): #700-800ms bottleneck
     all_topics = get_alltopics(user_id)
     today = user_today()
     late_reviews = 0
     all_reviews_count = 0
     for topic in all_topics:
-        if topic['next_review'] > topic['end_date']: continue
+        if topic['end_date'] is not None and topic['next_review'] > topic['end_date']: continue
         if date.fromisoformat(topic['next_review']) < today: #including NON-completed reviews that are overdue
             late_reviews += 1
             all_reviews_count += 1
@@ -160,7 +160,7 @@ def get_ontime_percentage(user_id): #700-800ms
     percentage = ((all_reviews_count - late_reviews) / all_reviews_count) * 100
     return round(percentage, 2)
 
-def get_streak(user_id): #700-800ms
+def get_streak(user_id): #700-800ms bottleneck
     with get_db() as conn, conn.cursor() as cur:
         cur.execute("""
             SELECT created_at::date AS activity_date FROM topics
