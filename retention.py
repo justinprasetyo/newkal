@@ -147,6 +147,7 @@ def get_ontime_percentage(user_id): #700-800ms
     late_reviews = 0
     all_reviews_count = 0
     for topic in all_topics:
+        if topic['next_review'] > topic['end_date']: continue
         if date.fromisoformat(topic['next_review']) < today: #including NON-completed reviews that are overdue
             late_reviews += 1
             all_reviews_count += 1

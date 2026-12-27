@@ -256,6 +256,7 @@ endDateEditorRemoveBtn.addEventListener('click', async () => {
         }, false, true)
     
     endDateTxt.textContent = "None"
+    loadReviews()
 }) 
 
 endDateEditorConfirmBtn.addEventListener('click', async () => {
@@ -275,4 +276,5 @@ endDateEditorConfirmBtn.addEventListener('click', async () => {
         }, false, true)
     
     endDateTxt.textContent = result['new_date'] ?? endDateTxt.textContent
+    loadReviews()
 }) 

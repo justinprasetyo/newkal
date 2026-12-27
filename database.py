@@ -150,12 +150,14 @@ def load_topics(user_id):
     arr = get_alltopics(user_id)
     all_reviewsByDate = {}
     for obj in arr:
+        print(obj)
         for review in obj['review_log']:
-            if 'date' in review:
-                if str(review['date']) in all_reviewsByDate:
-                    all_reviewsByDate[str(review['date'])].append(obj)
+            if 'date' in review: #date is the next review date
+                if obj['end_date'] is not None and review['date'] > obj['end_date']: continue
+                if review['date'] in all_reviewsByDate:
+                    all_reviewsByDate[review['date']].append(obj)
                 else:
-                    all_reviewsByDate[str(review['date'])] = [obj]
+                    all_reviewsByDate[review['date']] = [obj]
 
     for obj in arr:
         if str(obj['created_at']) in all_reviewsByDate:
